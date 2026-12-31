@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entering 2027 With You ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Romantic Google Fonts: Playfair Display, Cormorant Garamond, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --lilac: #d8b4e2;
+            --soft-purple: #b589d6;
+            --dusty-rose: #e6b8c4;
+            --warm-gold: #f5d68a;
+            --fire-orange: #ff7b47;
+            --water-cyan: #5ee7ff;
+            --midnight: #070614;
+            --deep-indigo: #151230;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 20%, #1d163b 0%, #0d0a21 45%, #060512 100%);
+            color: #f4eef8;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-serif-body {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        #sky-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            cursor: crosshair;
+        }
+
+        .glass-card {
+            background: rgba(20, 15, 38, 0.52);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(216, 180, 226, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-spin {
+            animation: spin-slow 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-spin.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes float-fire {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-7px) rotate(1deg); }
+        }
+
+        @keyframes float-water {
+            0%, 100% { transform: translateY(-4px) rotate(1deg); }
+            50% { transform: translateY(4px) rotate(-1deg); }
+        }
+
+        .animate-fire {
+            animation: float-fire 4.5s ease-in-out infinite;
+        }
+
+        .animate-water {
+            animation: float-water 5s ease-in-out infinite;
+        }
+
+        @keyframes flicker-glow {
+            0%, 100% { filter: drop-shadow(0 0 18px rgba(255, 115, 50, 0.65)); }
+            50% { filter: drop-shadow(0 0 28px rgba(255, 179, 71, 0.9)); }
+        }
+
+        @keyframes ripple-glow {
+            0%, 100% { filter: drop-shadow(0 0 18px rgba(72, 198, 239, 0.65)); }
+            50% { filter: drop-shadow(0 0 28px rgba(137, 247, 254, 0.9)); }
+        }
+
+        .fire-glow {
+            animation: flicker-glow 3s ease-in-out infinite;
+        }
+
+        .water-glow {
+            animation: ripple-glow 3.4s ease-in-out infinite;
+        }
+
+        @keyframes reveal-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal-message {
+            animation: reveal-up 1s ease-out forwards;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070614;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(216, 180, 226, 0.3);
+            border-radius: 99px;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 22px rgba(245, 214, 138, 0.35), 0 0 40px rgba(216, 180, 226, 0.25);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-between selection:bg-purple-400/30">
+
+    <div class="grain-overlay"></div>
+
+    <!-- Interactive Sky, Fireworks & Click-to-Star Canvas -->
+    <canvas id="sky-canvas"></canvas>
+
+    <audio id="bg-audio" src="lagu.mp3" loop preload="auto"></audio>
+
+    <main class="relative z-10 w-full max-w-4xl px-5 py-10 md:py-14 flex flex-col items-center text-center pointer-events-none">
+
+        <h1 class="font-serif-title italic text-4xl sm:text-5xl md:text-6xl font-normal text-[#f7effa] glow-text leading-tight mb-3 mt-4">
+            Happy New Year, My Love
+        </h1>
+        <p class="font-serif-body text-xl sm:text-2xl text-[#d8b4e2] tracking-wide mb-2">
+            Entering 2027 With You ✨
+        </p>
+        <p class="text-xs sm:text-sm text-purple-200/60 font-light mb-8">
+            (Tap anywhere on the night sky to light up a star)
+        </p>
+
+        <!-- Fire (Zaza) & Water (Akhil) Elemental Centerpiece -->
+        <div class="relative flex items-end justify-center gap-6 sm:gap-14 mb-8 pointer-events-auto cursor-pointer select-none" id="elements-trigger" title="Tap for sparkles!">
+            
+            <!-- FIRE ELEMENT (ZAZA) -->
+            <div class="relative flex flex-col items-center animate-fire fire-glow">
+                <div class="relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-[#ff4e2a] via-[#ff9a3c] to-[#ffe680] shadow-xl -mb-5">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#2b1008] flex items-center justify-center relative">
+                        <img src="zaza.jpeg" alt="Zaza" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'">
+                        <span class="absolute text-xs uppercase tracking-widest text-[#ffe0a3] font-medium">Zaza</span>
+                    </div>
+                </div>
+                <svg viewBox="0 0 140 160" class="w-32 h-36 sm:w-36 sm:h-40 z-10">
+                    <defs>
+                        <linearGradient id="fireGradOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+                            <stop offset="0%" stop-color="#c92a0a"/>
+                            <stop offset="50%" stop-color="#ff6b2b"/>
+                            <stop offset="100%" stop-color="#ffd166"/>
+                        </linearGradient>
+                        <linearGradient id="fireGradInner" x1="50%" y1="100%" x2="50%" y2="0%">
+                            <stop offset="0%" stop-color="#ff6b2b"/>
+                            <stop offset="60%" stop-color="#ffc145"/>
+                            <stop offset="100%" stop-color="#fff3b0"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M70 150 C25 145, 10 100, 28 60 C35 45, 42 52, 46 38 C52 20, 62 12, 70 8 C78 12, 88 20, 94 38 C98 52, 105 45, 112 60 C130 100, 115 145, 70 150 Z" fill="url(#fireGradOuter)"/>
+                    <path d="M70 145 C42 140, 32 108, 45 78 C52 62, 60 55, 70 42 C80 55, 88 62, 95 78 C108 108, 98 140, 70 145 Z" fill="url(#fireGradInner)" opacity="0.9"/>
+                    <circle cx="24" cy="40" r="3" fill="#ffd166" opacity="0.85"/>
+                    <circle cx="116" cy="36" r="2.5" fill="#ff9a3c" opacity="0.8"/>
+                    <circle cx="16" cy="82" r="2" fill="#ffe680" opacity="0.7"/>
+                </svg>
+                <span class="mt-1 font-serif-title italic text-sm tracking-widest text-[#ffcf7d]">Zaza &bull; Fire</span>
+            </div>
+
+            <div class="hidden sm:flex items-center justify-center mb-16 text-[#f5d68a] text-xl opacity-80 animate-pulse">
+                ✦
+            </div>
+
+            <!-- WATER ELEMENT (AKHIL) -->
+            <div class="relative flex flex-col items-center animate-water water-glow">
+                <div class="relative z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-[#005bea] via-[#00c6fb] to-[#b2f7ef] shadow-xl -mb-5">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#081c2b] flex items-center justify-center relative">
+                        <img src="akhil.jpeg" alt="Akhil" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none'">
+                        <span class="absolute text-xs uppercase tracking-widest text-[#a6f2ff] font-medium">Akhil</span>
+                    </div>
+                </div>
+                <svg viewBox="0 0 140 160" class="w-32 h-36 sm:w-36 sm:h-40 z-10">
+                    <defs>
+                        <linearGradient id="waterGradOuter" x1="50%" y1="100%" x2="50%" y2="0%">
+                            <stop offset="0%" stop-color="#0b4f8c"/>
+                            <stop offset="50%" stop-color="#1cb5e0"/>
+                            <stop offset="100%" stop-color="#8ef9f3"/>
+                        </linearGradient>
+                        <linearGradient id="waterGradInner" x1="50%" y1="100%" x2="50%" y2="0%">
+                            <stop offset="0%" stop-color="#1cb5e0"/>
+                            <stop offset="60%" stop-color="#7ce8ff"/>
+                            <stop offset="100%" stop-color="#e0fbff"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M70 150 C25 148, 12 108, 28 72 C38 50, 54 30, 70 8 C86 30, 102 50, 112 72 C128 108, 115 148, 70 150 Z" fill="url(#waterGradOuter)"/>
+                    <path d="M70 144 C44 142, 34 114, 46 86 C54 66, 62 56, 70 40 C78 56, 86 66, 94 86 C106 114, 96 142, 70 144 Z" fill="url(#waterGradInner)" opacity="0.88"/>
+                    <circle cx="22" cy="46" r="3" fill="#8ef9f3" opacity="0.85"/>
+                    <circle cx="118" cy="42" r="2.5" fill="#7ce8ff" opacity="0.8"/>
+                    <circle cx="122" cy="86" r="2" fill="#e0fbff" opacity="0.7"/>
+                </svg>
+                <span class="mt-1 font-serif-title italic text-sm tracking-widest text-[#8ef9f3]">Akhil &bull; Water</span>
+            </div>
+
+        </div>
+
+        <!-- Live Countdown Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-xl mb-8 pointer-events-auto">
+            <div id="countdown-section">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-[#f5d68a]/90 mb-4">
+                    Countdown to Midnight ✨
+                </p>
+                <div class="grid grid-cols-4 gap-3 sm:gap-4 text-center">
+                    <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+                        <div id="days" class="font-serif-title text-2xl sm:text-4xl text-[#f7effa]">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-purple-200/70 mt-1">Days</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+                        <div id="hours" class="font-serif-title text-2xl sm:text-4xl text-[#f7effa]">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-purple-200/70 mt-1">Hours</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+                        <div id="minutes" class="font-serif-title text-2xl sm:text-4xl text-[#f7effa]">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-purple-200/70 mt-1">Mins</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl py-3 border border-white/10">
+                        <div id="seconds" class="font-serif-title text-2xl sm:text-4xl text-[#f5d68a]">00</div>
+                        <div class="text-[10px] uppercase tracking-widest text-purple-200/70 mt-1">Secs</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Celebratory Message (Hidden until 2027 or preview toggled) -->
+            <div id="celebration-section" class="hidden py-2">
+                <h2 class="font-serif-title italic text-3xl sm:text-4xl text-[#f5d68a] glow-text mb-2">
+                    Happy New Year 2027!
+                </h2>
+                <p class="font-serif-body text-lg sm:text-xl text-[#f4eef8]">
+                    Another year, same heart, still choosing you across every mile.
+                </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-center gap-4">
+                <button id="preview-btn" class="text-[11px] uppercase tracking-[0.18em] text-[#d8b4e2] hover:text-[#f5d68a] transition-colors cursor-pointer">
+                    Preview 2027 Celebration ✨
+                </button>
+            </div>
+        </div>
+
+        <!-- Sweet Romantic Note Card (HIDDEN until countdown ends / preview) -->
+        <div id="love-note-card" class="hidden glass-card rounded-3xl p-7 sm:p-10 w-full max-w-2xl text-left mb-28 pointer-events-auto">
+            <p class="font-serif-title italic text-xl sm:text-2xl text-[#e6b8c4] mb-4">
+                "I thought I saw your face today, but I just turned my head away..."
+            </p>
+            <div class="font-serif-body text-lg sm:text-xl leading-relaxed text-[#f1e9f6]/90 space-y-4">
+                <p>
+                    Even though we're miles apart, like fire and water in our own beautiful balance, every song, every quiet night, and every firework in the sky feels like it belongs to us.
+                </p>
+                <p>
+                    Thank you for being my favorite part of 2026—for the late-night talks, the warmth, and the gentle way you make the world feel softer. As we step into 2027, my wish is simple: more moments together, more laughter, and keeping our spark alive no matter the distance.
+                </p>
+                <p class="pt-2 text-[#f5d68a] italic font-serif-title text-lg">
+                    Here's to us, and to a cozy, golden 2027. Always yours. &hearts;
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Vinyl Music Player Card -->
+    <div class="fixed bottom-5 right-5 left-5 sm:left-auto z-30 flex justify-center sm:justify-end pointer-events-none">
+        <div class="glass-card rounded-full p-2.5 pr-5 flex items-center gap-3.5 max-w-sm w-full sm:w-auto pointer-events-auto shadow-2xl border border-[#d8b4e2]/30">
+            <div id="vinyl-disc" class="vinyl-spin relative w-12 h-12 rounded-full bg-[#111] border-2 border-[#2a2438] flex items-center justify-center shrink-0 shadow-inner">
+                <div class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center">
+                    <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#d8b4e2] to-[#f5d68a] flex items-center justify-center">
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#070614]"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col text-left overflow-hidden flex-1">
+                <span class="text-xs font-medium text-[#f7effa] truncate">I Thought I Saw Your Face Today</span>
+                <span class="text-[11px] text-[#d8b4e2]/80 truncate">She &amp; Him &bull; <span id="audio-status">Tap play</span></span>
+            </div>
+
+            <button id="play-pause-btn" aria-label="Play or Pause Music" class="w-10 h-10 rounded-full bg-[#f5d68a]/90 hover:bg-[#f5d68a] text-[#151230] flex items-center justify-center shrink-0 transition-transform active:scale-90 cursor-pointer shadow-md">
+                <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. CANVAS ANIMATION: Stars, Show-Up Fireworks & Click-Stars
+        ========================================================= */
+        const canvas = document.getElementById('sky-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let stars = [];
+        let floatingGlows = [];
+        let fireworks = [];
+        let particles = [];
+        let spawnedStars = [];
+        let showMode = false;
+
+        const palette = ['#ff9a3c', '#5ee7ff', '#d8b4e2', '#f5d68a', '#f7effa', '#ff7b9c'];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(Math.floor((width * height) / 9000), 130);
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.4 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.015 + 0.005,
+                    dir: Math.random() > 0.5 ? 1 : -1
+                });
+            }
+        }
+
+        function initFloatingGlows() {
+            floatingGlows = [];
+            for (let i = 0; i < 24; i++) {
+                floatingGlows.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 2.5 + 1.5,
+                    speedY: Math.random() * 0.4 + 0.15,
+                    speedX: Math.random() * 0.4 - 0.2,
+                    angle: Math.random() * Math.PI * 2,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    opacity: Math.random() * 0.45 + 0.2
+                });
+            }
+        }
+
+        class Firework {
+            constructor(targetX, targetY, isGrand = false) {
+                this.x = targetX ?? Math.random() * (width * 0.85) + width * 0.075;
+                this.y = height;
+                this.targetY = targetY ?? Math.random() * (height * 0.42) + 45;
+                this.speed = isGrand ? Math.random() * 3 + 5.5 : Math.random() * 2.5 + 3.5;
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+                this.secondaryColor = palette[Math.floor(Math.random() * palette.length)];
+                this.isGrand = isGrand;
+                this.exploded = false;
+                this.trail = [];
+            }
+            update() {
+                this.trail.push({ x: this.x, y: this.y });
+                if (this.trail.length > (this.isGrand ? 10 : 5)) this.trail.shift();
+
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    this.explode();
+                    this.exploded = true;
+                }
+            }
+            draw() {
+                for (let i = 0; i < this.trail.length; i++) {
+                    const t = this.trail[i];
+                    ctx.beginPath();
+                    ctx.arc(t.x, t.y, this.isGrand ? 2.5 : 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = (i / this.trail.length) * 0.5;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.isGrand ? 3 : 2, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff';
+                ctx.fill();
+            }
+            explode() {
+                const count = this.isGrand ? 64 : 32;
+                const maxSpeed = this.isGrand ? 4.8 : 2.6;
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.1;
+                    const speed = Math.random() * maxSpeed + 0.8;
+                    particles.push({
+                        x: this.x,
+                        y: this.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: this.isGrand ? Math.random() * 0.01 + 0.006 : Math.random() * 0.015 + 0.008,
+                        color: i % 2 === 0 ? this.color : this.secondaryColor,
+                        size: this.isGrand ? Math.random() * 2.8 + 1.2 : Math.random() * 2 + 1
+                    });
+                }
+                if (this.isGrand) {
+                    // Inner shimmering gold ring
+                    for (let i = 0; i < 20; i++) {
+                        const angle = (Math.PI * 2 / 20) * i;
+                        particles.push({
+                            x: this.x,
+                            y: this.y,
+                            vx: Math.cos(angle) * 1.4,
+                            vy: Math.sin(angle) * 1.4,
+                            alpha: 1,
+                            decay: 0.012,
+                            color: '#fff4cc',
+                            size: 1.8
+                        });
+                    }
+                }
+            }
+        }
+
+        function launchGrandFireworksShow() {
+            showMode = true;
+            // Opening volley of 14 grand fireworks
+            for (let i = 0; i < 14; i++) {
+                setTimeout(() => {
+                    fireworks.push(new Firework(undefined, undefined, true));
+                }, i * 320);
+            }
+        }
+
+        function spawnSparkleBurst(x, y) {
+            const count = 18;
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 2.5 + 0.5;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.02,
+                    color: i % 2 === 0 ? '#f5d68a' : (i % 3 === 0 ? '#ff9a3c' : '#5ee7ff'),
+                    size: Math.random() * 2.2 + 1
+                });
+            }
+        }
+
+        function spawnClickedStar(x, y) {
+            spawnedStars.push({
+                x, y,
+                scale: 0,
+                targetScale: Math.random() * 0.55 + 0.65,
+                rotation: Math.random() * Math.PI * 2,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                alpha: 1,
+                age: 0,
+                maxAge: 280
+            });
+            spawnSparkleBurst(x, y);
+        }
+
+        function drawSparkleStar(s) {
+            ctx.save();
+            ctx.translate(s.x, s.y);
+            ctx.rotate(s.rotation);
+            ctx.scale(s.scale, s.scale);
+            ctx.globalAlpha = s.alpha;
+
+            ctx.shadowColor = s.color;
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = s.color;
+
+            ctx.beginPath();
+            ctx.moveTo(0, -18);
+            ctx.quadraticCurveTo(2, -2, 18, 0);
+            ctx.quadraticCurveTo(2, 2, 0, 18);
+            ctx.quadraticCurveTo(-2, 2, -18, 0);
+            ctx.quadraticCurveTo(-2, -2, 0, -18);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (const s of stars) {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1 || s.alpha <= 0.2) s.dir *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(247, 239, 250, ${s.alpha})`;
+                ctx.fill();
+            }
+
+            for (const g of floatingGlows) {
+                g.y -= g.speedY;
+                g.x += g.speedX + Math.sin(g.angle) * 0.2;
+                g.angle += 0.01;
+                if (g.y < -10) {
+                    g.y = height + 10;
+                    g.x = Math.random() * width;
+                }
+                ctx.save();
+                ctx.globalAlpha = g.opacity;
+                ctx.fillStyle = g.color;
+                ctx.beginPath();
+                ctx.arc(g.x, g.y, g.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // Much more frequent & grand fireworks when showMode is active!
+            const fwChance = showMode ? 0.065 : 0.014;
+            if (Math.random() < fwChance) {
+                fireworks.push(new Firework(undefined, undefined, showMode));
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                if (fireworks[i].exploded) fireworks.splice(i, 1);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.vy += 0.03;
+                pt.alpha -= pt.decay;
+                if (pt.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                ctx.fillStyle = pt.color;
+                ctx.globalAlpha = pt.alpha;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            for (let i = spawnedStars.length - 1; i >= 0; i--) {
+                const s = spawnedStars[i];
+                s.age++;
+                if (s.scale < s.targetScale) {
+                    s.scale += 0.06;
+                }
+                if (s.age > s.maxAge * 0.6) {
+                    s.alpha -= 0.01;
+                }
+                drawSparkleStar(s);
+                if (s.alpha <= 0) spawnedStars.splice(i, 1);
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            spawnClickedStar(e.clientX, e.clientY);
+        });
+
+        document.getElementById('elements-trigger').addEventListener('pointerdown', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            initFloatingGlows();
+            animate();
+        };
+
+        /* =========================================================
+           2. LIVE COUNTDOWN TO JANUARY 1, 2027 (IST / UTC+5:30)
+        ========================================================= */
+        const targetDate = new Date('2027-01-01T00:00:00+05:30').getTime();
+        let previewMode = false;
+        let celebrationTriggered = false;
+
+        const countdownSection = document.getElementById('countdown-section');
+        const celebrationSection = document.getElementById('celebration-section');
+        const loveNoteCard = document.getElementById('love-note-card');
+        const previewBtn = document.getElementById('preview-btn');
+
+        function triggerNewYearCelebration() {
+            countdownSection.classList.add('hidden');
+            celebrationSection.classList.remove('hidden');
+            loveNoteCard.classList.remove('hidden');
+            loveNoteCard.classList.add('reveal-message');
+            if (!celebrationTriggered) {
+                celebrationTriggered = true;
+                launchGrandFireworksShow();
+            } else {
+                showMode = true;
+            }
+        }
+
+        function updateCountdown() {
+            if (previewMode) return;
+            const now = Date.now();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                previewBtn.classList.add('hidden');
+                triggerNewYearCelebration();
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(mins).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(secs).padStart(2, '0');
+        }
+
+        previewBtn.addEventListener('click', () => {
+            previewMode = !previewMode;
+            if (previewMode) {
+                previewBtn.textContent = 'Back to Countdown';
+                triggerNewYearCelebration();
+            } else {
+                countdownSection.classList.remove('hidden');
+                celebrationSection.classList.add('hidden');
+                loveNoteCard.classList.add('hidden');
+                loveNoteCard.classList.remove('reveal-message');
+                showMode = false;
+                celebrationTriggered = false;
+                previewBtn.textContent = 'Preview 2027 Celebration ✨';
+                updateCountdown();
+            }
+        });
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        /* =========================================================
+           3. MUSIC PLAYER (lagu.mp3 with Web Audio Lo-Fi Fallback)
+        ========================================================= */
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('play-pause-btn');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+        const vinyl = document.getElementById('vinyl-disc');
+        const statusText = document.getElementById('audio-status');
+
+        let isPlaying = false;
+        let audioCtx = null;
+        let chordInterval = null;
+        let usingFallback = false;
+
+        const chords = [
+            [174.61, 220.00, 261.63, 329.63],
+            [164.81, 196.00, 246.94, 293.66],
+            [146.83, 174.61, 220.00, 261.63],
+            [130.81, 164.81, 196.00, 246.94]
+        ];
+        let chordIdx = 0;
+
+        function startFallbackMusicBox() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            usingFallback = true;
+            statusText.textContent = 'Cozy music-box mode';
+
+            const playChord = () => {
+                const notes = chords[chordIdx % chords.length];
+                chordIdx++;
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    const now = audioCtx.currentTime + i * 0.14;
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.035, now + 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 3.3);
+                });
+            };
+
+            playChord();
+            chordInterval = setInterval(playChord, 3400);
+        }
+
+        function stopFallbackMusicBox() {
+            if (chordInterval) {
+                clearInterval(chordInterval);
+                chordInterval = null;
+            }
+        }
+
+        function updateUI(playing) {
+            isPlaying = playing;
+            if (playing) {
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+                vinyl.classList.add('playing');
+            } else {
+                iconPlay.classList.remove('hidden');
+                iconPause.classList.add('hidden');
+                vinyl.classList.remove('playing');
+            }
+        }
+
+        playBtn.addEventListener('click', async () => {
+            if (!isPlaying) {
+                try {
+                    await audio.play();
+                    usingFallback = false;
+                    statusText.textContent = 'Now playing';
+                    updateUI(true);
+                } catch (err) {
+                    startFallbackMusicBox();
+                    updateUI(true);
+                }
+            } else {
+                if (usingFallback) {
+                    stopFallbackMusicBox();
+                } else {
+                    audio.pause();
+                }
+                statusText.textContent = 'Paused';
+                updateUI(false);
+            }
+        });
+    </script>
+</body>
+</html>
