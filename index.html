@@ -151,15 +151,17 @@
     <!-- Interactive Sky, Fireworks & Click-to-Star Canvas -->
     <canvas id="sky-canvas"></canvas>
 
+    <!-- Local Audio File -->
     <audio id="bg-audio" src="lagu.mp3" loop preload="auto"></audio>
 
     <main class="relative z-10 w-full max-w-4xl px-5 py-10 md:py-14 flex flex-col items-center text-center pointer-events-none">
 
+        <!-- Hero Headings -->
         <h1 class="font-serif-title italic text-4xl sm:text-5xl md:text-6xl font-normal text-[#f7effa] glow-text leading-tight mb-3 mt-4">
-            Happy New Year, My Love
+            Happy New Year <3
         </h1>
-        <p class="font-serif-body text-xl sm:text-2xl text-[#d8b4e2] tracking-wide mb-2">
-            Entering 2027 With You ✨
+        <p class="font-serif-body text-xl sm:text-2xl text-[#d8b4e2] tracking-wide mb-2 pointer-events-auto">
+            Entering 2027 With You <span id="secret-star" class="cursor-default select-none inline-block">✨</span>
         </p>
         <p class="text-xs sm:text-sm text-purple-200/60 font-light mb-8">
             (Tap anywhere on the night sky to light up a star)
@@ -195,7 +197,7 @@
                     <circle cx="116" cy="36" r="2.5" fill="#ff9a3c" opacity="0.8"/>
                     <circle cx="16" cy="82" r="2" fill="#ffe680" opacity="0.7"/>
                 </svg>
-                <span class="mt-1 font-serif-title italic text-sm tracking-widest text-[#ffcf7d]">Zaza &bull; Fire</span>
+                <span class="mt-1 font-serif-title italic text-sm tracking-widest text-[#ffcf7d]">Zaza &bull;</span>
             </div>
 
             <div class="hidden sm:flex items-center justify-center mb-16 text-[#f5d68a] text-xl opacity-80 animate-pulse">
@@ -229,7 +231,7 @@
                     <circle cx="118" cy="42" r="2.5" fill="#7ce8ff" opacity="0.8"/>
                     <circle cx="122" cy="86" r="2" fill="#e0fbff" opacity="0.7"/>
                 </svg>
-                <span class="mt-1 font-serif-title italic text-sm tracking-widest text-[#8ef9f3]">Akhil &bull; Water</span>
+                <span class="mt-1 font-serif-title italic text-sm tracking-widest text-[#8ef9f3]">Akhil &bull;</span>
             </div>
 
         </div>
@@ -260,7 +262,7 @@
                 </div>
             </div>
 
-            <!-- Celebratory Message (Hidden until 2027 or preview toggled) -->
+            <!-- Celebratory Message (Hidden until 2027 or secret double-tap) -->
             <div id="celebration-section" class="hidden py-2">
                 <h2 class="font-serif-title italic text-3xl sm:text-4xl text-[#f5d68a] glow-text mb-2">
                     Happy New Year 2027!
@@ -269,15 +271,9 @@
                     Another year, same heart, still choosing you across every mile.
                 </p>
             </div>
-
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-center gap-4">
-                <button id="preview-btn" class="text-[11px] uppercase tracking-[0.18em] text-[#d8b4e2] hover:text-[#f5d68a] transition-colors cursor-pointer">
-                    Preview 2027 Celebration ✨
-                </button>
-            </div>
         </div>
 
-        <!-- Sweet Romantic Note Card (HIDDEN until countdown ends / preview) -->
+        <!-- Sweet Romantic Note Card (HIDDEN until countdown ends or secret double-tap) -->
         <div id="love-note-card" class="hidden glass-card rounded-3xl p-7 sm:p-10 w-full max-w-2xl text-left mb-28 pointer-events-auto">
             <p class="font-serif-title italic text-xl sm:text-2xl text-[#e6b8c4] mb-4">
                 "I thought I saw your face today, but I just turned my head away..."
@@ -432,7 +428,6 @@
                     });
                 }
                 if (this.isGrand) {
-                    // Inner shimmering gold ring
                     for (let i = 0; i < 20; i++) {
                         const angle = (Math.PI * 2 / 20) * i;
                         particles.push({
@@ -452,7 +447,6 @@
 
         function launchGrandFireworksShow() {
             showMode = true;
-            // Opening volley of 14 grand fireworks
             for (let i = 0; i < 14; i++) {
                 setTimeout(() => {
                     fireworks.push(new Firework(undefined, undefined, true));
@@ -548,7 +542,6 @@
                 ctx.restore();
             }
 
-            // Much more frequent & grand fireworks when showMode is active!
             const fwChance = showMode ? 0.065 : 0.014;
             if (Math.random() < fwChance) {
                 fireworks.push(new Firework(undefined, undefined, showMode));
@@ -620,7 +613,7 @@
         const countdownSection = document.getElementById('countdown-section');
         const celebrationSection = document.getElementById('celebration-section');
         const loveNoteCard = document.getElementById('love-note-card');
-        const previewBtn = document.getElementById('preview-btn');
+        const secretStar = document.getElementById('secret-star');
 
         function triggerNewYearCelebration() {
             countdownSection.classList.add('hidden');
@@ -641,7 +634,6 @@
             const diff = targetDate - now;
 
             if (diff <= 0) {
-                previewBtn.classList.add('hidden');
                 triggerNewYearCelebration();
                 return;
             }
@@ -657,20 +649,27 @@
             document.getElementById('seconds').textContent = String(secs).padStart(2, '0');
         }
 
-        previewBtn.addEventListener('click', () => {
-            previewMode = !previewMode;
-            if (previewMode) {
-                previewBtn.textContent = 'Back to Countdown';
-                triggerNewYearCelebration();
+        // Rahasia: Tap 2 kali cepat di bintang ✨ samping "You"
+        let lastTapTime = 0;
+        secretStar.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            const now = Date.now();
+            if (now - lastTapTime < 450) {
+                previewMode = !previewMode;
+                if (previewMode) {
+                    triggerNewYearCelebration();
+                } else {
+                    countdownSection.classList.remove('hidden');
+                    celebrationSection.classList.add('hidden');
+                    loveNoteCard.classList.add('hidden');
+                    loveNoteCard.classList.remove('reveal-message');
+                    showMode = false;
+                    celebrationTriggered = false;
+                    updateCountdown();
+                }
+                lastTapTime = 0;
             } else {
-                countdownSection.classList.remove('hidden');
-                celebrationSection.classList.add('hidden');
-                loveNoteCard.classList.add('hidden');
-                loveNoteCard.classList.remove('reveal-message');
-                showMode = false;
-                celebrationTriggered = false;
-                previewBtn.textContent = 'Preview 2027 Celebration ✨';
-                updateCountdown();
+                lastTapTime = now;
             }
         });
 
